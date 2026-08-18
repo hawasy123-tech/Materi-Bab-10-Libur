@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahan Ajar Interaktif BIPA Unit 10 - Libur Akhir Pekan (إجازة الأسبوع)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Jakarta Sans & Amiri (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        .font-arabic {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+        }
+        .bipa-card {
+            box-shadow: 0 10px 0px 0px #0f172a;
+            border: 3.5px solid #0f172a;
+        }
+        .bipa-card-sm {
+            box-shadow: 0 5px 0px 0px #0f172a;
+            border: 3px solid #0f172a;
+        }
+        .bipa-btn {
+            box-shadow: 0 5px 0px 0px #0f172a;
+            border: 3px solid #0f172a;
+            transition: all 0.15s ease;
+        }
+        .bipa-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0px 0px #0f172a;
+        }
+        .bipa-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0px 0px #0f172a;
+        }
+        .nav-tab.active {
+            background-color: #10b981;
+            color: #ffffff;
+            box-shadow: inset 0 -4px 0 0 #047857;
+        }
+        /* Custom Flashcard Flip Effect */
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0f172a;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-slate-100">
+
+    <!-- TOP NAVIGATION & HEADER -->
+    <header class="bg-amber-300 border-b-4 border-slate-900 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl md:text-4xl">🏖️</span>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-emerald-600 text-white text-[10px] md:text-xs font-black px-2 py-0.5 rounded border border-slate-900 uppercase">
+                            BIPA 1 - UNIT 10
+                        </span>
+                        <span class="font-arabic font-bold text-slate-900 text-sm md:text-base">الوحدة العاشرة: إجازة الأسبوع</span>
+                    </div>
+                    <h1 class="font-black text-lg md:text-2xl text-slate-900 uppercase tracking-tight">
+                        BAHAN AJAR INTERAKTIF: LIBUR AKHIR PEKAN
+                    </h1>
+                </div>
+            </div>
+
+            <!-- AUDIO TTS STATUS / QUICK AUDIO TEST -->
+            <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border-2 border-slate-900 text-xs font-bold">
+                <span>🔊 Audio BIPA:</span>
+                <button onclick="speakText('Selamat datang di bahan ajar interaktif BIPA Unit 10!')" class="text-emerald-700 hover:underline flex items-center gap-1 font-black">
+                    ▶ Putar Suara
+                </button>
+            </div>
+        </div>
+
+        <!-- MODULE TABS -->
+        <div class="max-w-6xl mx-auto px-4 flex overflow-x-auto no-scrollbar gap-2 pt-2 border-t-2 border-slate-900/10">
+            <button onclick="switchTab('tab-vocab')" id="btn-tab-vocab" class="nav-tab active px-4 py-2.5 rounded-t-xl font-black text-xs md:text-sm uppercase whitespace-nowrap border-t-2 border-x-2 border-slate-900 flex items-center gap-2">
+                <span>🗂️ 1. Kosakata & Mufrodat</span>
+            </button>
+            <button onclick="switchTab('tab-reading')" id="btn-tab-reading" class="nav-tab bg-white text-slate-900 px-4 py-2.5 rounded-t-xl font-black text-xs md:text-sm uppercase whitespace-nowrap border-t-2 border-x-2 border-slate-900 flex items-center gap-2">
+                <span>📖 2. Teks Membaca & Audio</span>
+            </button>
+            <button onclick="switchTab('tab-grammar')" id="btn-tab-grammar" class="nav-tab bg-white text-slate-900 px-4 py-2.5 rounded-t-xl font-black text-xs md:text-sm uppercase whitespace-nowrap border-t-2 border-x-2 border-slate-900 flex items-center gap-2">
+                <span>⚡ 3. Tata Bahasa "UNTUK"</span>
+            </button>
+            <button onclick="switchTab('tab-culture')" id="btn-tab-culture" class="nav-tab bg-white text-slate-900 px-4 py-2.5 rounded-t-xl font-black text-xs md:text-sm uppercase whitespace-nowrap border-t-2 border-x-2 border-slate-900 flex items-center gap-2">
+                <span>🏛️ 4. Budaya & Peribahasa</span>
+            </button>
+            <button onclick="switchTab('tab-practice')" id="btn-tab-practice" class="nav-tab bg-white text-slate-900 px-4 py-2.5 rounded-t-xl font-black text-xs md:text-sm uppercase whitespace-nowrap border-t-2 border-x-2 border-slate-900 flex items-center gap-2">
+                <span>✏️ 5. Latihan Interaktif</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow">
+
+        <!-- ================= MODUL 1: KOSAKATA & MUFRODAT ================= -->
+        <section id="tab-vocab" class="space-y-6">
+            <div class="bg-emerald-100 p-5 rounded-2xl bipa-card">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-block bg-emerald-300 text-slate-900 font-black text-xs px-3 py-1 rounded-full border-2 border-slate-900 uppercase mb-1">
+                            MODUL 1 • KOSAKATA (المفردات)
+                        </div>
+                        <h2 class="font-black text-2xl md:text-3xl text-slate-900 uppercase">
+                            KARTU KOSAKATA LIBURAN (FLASHCARDS)
+                        </h2>
+                        <p class="text-sm md:text-base font-bold text-slate-700">
+                            Klik kartu untuk melihat terjemahan bahasa Arab (المعنى بالعربية) dan tekan tombol audio untuk mendengar pelafalan.
+                        </p>
+                    </div>
+                    <!-- SEARCH & FILTER -->
+                    <div class="w-full md:w-auto">
+                        <input type="text" id="vocab-search" oninput="filterVocab()" placeholder="🔍 Cari kosakata (misal: Pantai / شاطئ)..." class="w-full md:w-64 px-4 py-2.5 rounded-xl border-3 border-slate-900 font-bold text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    </div>
+                </div>
+            </div>
+
+            <!-- VOCABULARY GRID -->
+            <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Cards dynamically populated -->
+            </div>
+        </section>
+
+        <!-- ================= MODUL 2: TEKS MEMBACA & AUDIO ================= -->
+        <section id="tab-reading" class="hidden space-y-6">
+            <div class="bg-sky-100 p-5 rounded-2xl bipa-card">
+                <div class="inline-block bg-sky-300 text-slate-900 font-black text-xs px-3 py-1 rounded-full border-2 border-slate-900 uppercase mb-1">
+                    MODUL 2 • MEMBACA & MENYIMAK (القراءة والاستماع)
+                </div>
+                <h2 class="font-black text-2xl md:text-3xl text-slate-900 uppercase">
+                    TEKS BACAAN LIBURAN BESERTA AUDIO
+                </h2>
+                <p class="text-sm md:text-base font-bold text-slate-700">
+                    Pilih teks di bawah. Klik tombol <span class="bg-white px-2 py-0.5 rounded border border-slate-900">🔊 Putar Audio Teks</span> untuk mendengarkan bacaan penutur BIPA. Klik kata bergaris bawah untuk melihat artinya.
+                </p>
+            </div>
+
+            <!-- TEXT SELECTOR TABS -->
+            <div class="flex gap-3 border-b-2 border-slate-900 pb-2">
+                <button onclick="switchReadingText('text-bali')" id="btn-text-bali" class="bipa-btn bg-amber-300 text-slate-900 font-black text-sm px-4 py-2.5 rounded-xl uppercase">
+                    🌴 Teks 1: Berlibur ke Bali (Lukman)
+                </button>
+                <button onclick="switchReadingText('text-bogor')" id="btn-text-bogor" class="bipa-btn bg-white text-slate-900 font-black text-sm px-4 py-2.5 rounded-xl uppercase">
+                    🏞️ Teks 2: Piknik ke Bogor (Rudi)
+                </button>
+            </div>
+
+            <!-- TEKS 1: BALI -->
+            <div id="text-bali" class="bg-white p-6 rounded-3xl bipa-card space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-200 pb-4">
+                    <div>
+                        <span class="text-xs font-black text-emerald-700 uppercase">TEKS DESKRIPTIF AKHIR PEKAN</span>
+                        <h3 class="font-black text-2xl text-slate-900 uppercase">BERLIBUR KE BALI BERSAMA KELUARGA</h3>
+                        <p class="font-arabic text-lg text-emerald-900 font-bold">رحلة عطلة نهاية الأسبوع إلى بالي مع العائلة</p>
+                    </div>
+                    <button onclick="readFullText('bali-full-text')" class="bipa-btn bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-black text-sm px-5 py-3 rounded-2xl flex items-center gap-2">
+                        <span>🔊 PUTAR SELURUH TEKS</span>
+                    </button>
+                </div>
+
+                <!-- READING CONTENT WITH PARAGRAPH AUDIO BUTTONS -->
+                <div id="bali-full-text" class="space-y-4 text-slate-800 font-medium text-lg leading-relaxed">
+                    <div class="p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 transition-all flex items-start gap-3">
+                        <button onclick="speakText('Akhir pekan kemarin Lukman pergi ke Bali bersama keluarganya. Mereka berangkat naik pesawat dari Jakarta ke Denpasar, Bali.')" class="bg-emerald-300 hover:bg-emerald-400 p-2 rounded-xl text-slate-900 shrink-0 font-black text-xs border border-slate-900 mt-1" title="Dengarkan Paragraf">
+                            🔊 P1
+                        </button>
+                        <p>
+                            Akhir pekan kemarin <span class="bg-amber-100 font-bold px-1 rounded cursor-pointer border-b-2 border-amber-400" onclick="showGloss('Lukman', 'اسم شخص (Lukman)')">Lukman</span> pergi ke <span class="bg-emerald-100 font-bold px-1 rounded cursor-pointer border-b-2 border-emerald-400" onclick="showGloss('Bali', 'جزيرة بالي الشهيرة')">Bali</span> bersama keluarganya. Mereka berangkat <span class="bg-sky-100 font-bold px-1 rounded cursor-pointer border-b-2 border-sky-400" onclick="showGloss('naik pesawat', 'ركبوا الطائرة')">naik pesawat</span> dari Jakarta ke Denpasar, Bali. Di sana mereka tinggal di hotel yang tidak jauh dari Pantai Kuta.
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 transition-all flex items-start gap-3">
+                        <button onclick="speakText('Pada pagi hari setelah sarapan, Lukman dan keluarganya pergi ke kebun binatang untuk melihat dan berfoto dengan binatang. Pada siang hari mereka makan siang di restoran Bali.')" class="bg-emerald-300 hover:bg-emerald-400 p-2 rounded-xl text-slate-900 shrink-0 font-black text-xs border border-slate-900 mt-1" title="Dengarkan Paragraf">
+                            🔊 P2
+                        </button>
+                        <p>
+                            Pada pagi hari setelah <span class="bg-amber-100 font-bold px-1 rounded cursor-pointer border-b-2 border-amber-400" onclick="showGloss('sarapan', 'تناول طعام الفطور')">sarapan</span>, Lukman dan keluarganya pergi ke <span class="bg-emerald-100 font-bold px-1 rounded cursor-pointer border-b-2 border-emerald-400" onclick="showGloss('kebun binatang', 'حديقة الحيوانات')">kebun binatang</span> <span class="bg-rose-200 font-black px-2 py-0.5 rounded border border-slate-900">untuk</span> melihat dan berfoto dengan binatang. Pada siang hari mereka <span class="bg-sky-100 font-bold px-1 rounded cursor-pointer border-b-2 border-sky-400" onclick="showGloss('makan siang', 'تناول طعام الغداء')">makan siang</span> di restoran Bali.
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 transition-all flex items-start gap-3">
+                        <button onclick="speakText('Pada sore hari, mereka menuju pantai untuk bermain ombak dan pasir serta melihat matahari terbenam. Malam harinya, mereka berbelanja di toko oleh-oleh. Lukman merasa sangat senang.')" class="bg-emerald-300 hover:bg-emerald-400 p-2 rounded-xl text-slate-900 shrink-0 font-black text-xs border border-slate-900 mt-1" title="Dengarkan Paragraf">
+                            🔊 P3
+                        </button>
+                        <p>
+                            Pada sore hari, mereka menuju <span class="bg-amber-100 font-bold px-1 rounded cursor-pointer border-b-2 border-amber-400" onclick="showGloss('pantai', 'الشاطئ')">pantai</span> <span class="bg-rose-200 font-black px-2 py-0.5 rounded border border-slate-900">untuk</span> bermain <span class="bg-emerald-100 font-bold px-1 rounded cursor-pointer border-b-2 border-emerald-400" onclick="showGloss('ombak dan pasir', 'الأمواج والرمال')">ombak dan pasir</span> serta melihat <span class="bg-sky-100 font-bold px-1 rounded cursor-pointer border-b-2 border-sky-400" onclick="showGloss('matahari terbenam', 'غروب الشمس')">matahari terbenam</span>. Malam harinya, mereka berbelanja di <span class="bg-amber-100 font-bold px-1 rounded cursor-pointer border-b-2 border-amber-400" onclick="showGloss('toko oleh-oleh', 'دكان هدايا السفر')">toko oleh-oleh</span>. Lukman merasa sangat senang.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TEKS 2: BOGOR -->
+            <div id="text-bogor" class="hidden bg-white p-6 rounded-3xl bipa-card space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-200 pb-4">
+                    <div>
+                        <span class="text-xs font-black text-emerald-700 uppercase">TEKS PIKNIK BERSAMA KELUARGA</span>
+                        <h3 class="font-black text-2xl text-slate-900 uppercase">PIKNIK KE KEBUN RAYA BOGOR</h3>
+                        <p class="font-arabic text-lg text-emerald-900 font-bold">رحلة تنزه مع العائلة إلى حديقة بوجور النباتية</p>
+                    </div>
+                    <button onclick="readFullText('bogor-full-text')" class="bipa-btn bg-sky-400 hover:bg-sky-300 text-slate-900 font-black text-sm px-5 py-3 rounded-2xl flex items-center gap-2">
+                        <span>🔊 PUTAR SELURUH TEKS</span>
+                    </button>
+                </div>
+
+                <div id="bogor-full-text" class="space-y-4 text-slate-800 font-medium text-lg leading-relaxed">
+                    <div class="p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 hover:border-sky-400 transition-all flex items-start gap-3">
+                        <button onclick="speakText('Nama saya Rudi. Akhir pekan lalu saya dan keluarga saya pergi ke Bogor, Jawa Barat untuk piknik.')" class="bg-sky-300 hover:bg-sky-400 p-2 rounded-xl text-slate-900 shrink-0 font-black text-xs border border-slate-900 mt-1">
+                            🔊 P1
+                        </button>
+                        <p>
+                            Nama saya Rudi. Akhir pekan lalu saya dan keluarga saya pergi ke Bogor, Jawa Barat <span class="bg-rose-200 font-black px-2 py-0.5 rounded border border-slate-900">untuk</span> <span class="bg-amber-100 font-bold px-1 rounded cursor-pointer border-b-2 border-amber-400" onclick="showGloss('piknik', 'التنزه الخارجي')">piknik</span>. Kami pergi naik mobil pada pukul 06.00 pagi dari rumah di Jakarta.
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 hover:border-sky-400 transition-all flex items-start gap-3">
+                        <button onclick="speakText('Kami mengunjungi Kebun Raya Bogor. Di sana ada air terjun, pohon-pohon besar, bunga-bunga indah, dan binatang seperti rusa, burung, dan ikan.')" class="bg-sky-300 hover:bg-sky-400 p-2 rounded-xl text-slate-900 shrink-0 font-black text-xs border border-slate-900 mt-1">
+                            🔊 P2
+                        </button>
+                        <p>
+                            Kami mengunjungi Kebun Raya Bogor. Di sana ada <span class="bg-emerald-100 font-bold px-1 rounded cursor-pointer border-b-2 border-emerald-400" onclick="showGloss('air terjun', 'شلال المياه')">air terjun</span>, pohon-pohon besar, bunga-bunga indah, dan binatang-binatang seperti <span class="bg-sky-100 font-bold px-1 rounded cursor-pointer border-b-2 border-sky-400" onclick="showGloss('rusa, burung, ikan', 'غزال، طيور، أسماك')">rusa, burung, dan ikan</span>.
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 hover:border-sky-400 transition-all flex items-start gap-3">
+                        <button onclick="speakText('Kami duduk di bawah pohon rindang untuk menikmati makanan dan suasana segar. Kami merasa senang sekali. Kami pulang pukul 03.00 sore.')" class="bg-sky-300 hover:bg-sky-400 p-2 rounded-xl text-slate-900 shrink-0 font-black text-xs border border-slate-900 mt-1">
+                            🔊 P3
+                        </button>
+                        <p>
+                            Kami duduk di bawah pohon rindang <span class="bg-rose-200 font-black px-2 py-0.5 rounded border border-slate-900">untuk</span> menikmati makanan dan suasana segar. Kami merasa senang sekali. Kami pulang sekitar pukul 03.00 sore.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MODUL 3: TATA BAHASA "UNTUK" ================= -->
+        <section id="tab-grammar" class="hidden space-y-6">
+            <div class="bg-amber-100 p-5 rounded-2xl bipa-card">
+                <div class="inline-block bg-amber-300 text-slate-900 font-black text-xs px-3 py-1 rounded-full border-2 border-slate-900 uppercase mb-1">
+                    MODUL 3 • TATA BAHASA BIPA (القواعد النحوية)
+                </div>
+                <h2 class="font-black text-2xl md:text-3xl text-slate-900 uppercase">
+                    PENGGUNAAN KATA SAMBUNG "UNTUK" (حرف الربط: لـ / لأجل)
+                </h2>
+                <p class="text-sm md:text-base font-bold text-slate-700">
+                    Kata <span class="bg-rose-300 px-2 py-0.5 rounded border border-slate-900 font-black">UNTUK</span> digunakan untuk menyatakan tujuan dari suatu kegiatan atau perpindahan tempat.
+                </p>
+            </div>
+
+            <!-- GRAMMAR FORMULA BOX -->
+            <div class="bg-white p-6 rounded-3xl bipa-card space-y-4">
+                <h3 class="font-black text-lg md:text-xl text-slate-900 uppercase flex items-center gap-2">
+                    <span>⚙️ RUMUS STRUKTUR KALIMAT (تركيبة الجملة)</span>
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-2 text-center font-black text-sm md:text-base">
+                    <div class="bg-emerald-200 p-3 rounded-2xl border-2 border-slate-900">
+                        <span class="text-xs text-slate-600 uppercase block">SUBJEK (الفاعل)</span>
+                        <span>Saya / Lukman / Ibu</span>
+                    </div>
+                    <div class="bg-sky-200 p-3 rounded-2xl border-2 border-slate-900">
+                        <span class="text-xs text-slate-600 uppercase block">KATA KERJA (الفعل)</span>
+                        <span>pergi / masuk / datang</span>
+                    </div>
+                    <div class="bg-amber-200 p-3 rounded-2xl border-2 border-slate-900">
+                        <span class="text-xs text-slate-600 uppercase block">TEMPAT (المكان)</span>
+                        <span>ke pantai / ke kebun / ke masjid</span>
+                    </div>
+                    <div class="bg-rose-300 p-3 rounded-2xl border-2 border-slate-900 text-slate-900 font-black">
+                        <span class="text-xs text-slate-700 uppercase block">KATA SAMBUNG</span>
+                        <span class="text-xl">UNTUK</span>
+                    </div>
+                    <div class="bg-purple-200 p-3 rounded-2xl border-2 border-slate-900">
+                        <span class="text-xs text-slate-600 uppercase block">TUJUAN (الهدف)</span>
+                        <span>melihat matahari / salat / tidur</span>
+                    </div>
+                </div>
+
+                <!-- EXAMPLES FROM PDF -->
+                <div class="mt-6 space-y-3">
+                    <h4 class="font-black text-base text-slate-900 uppercase">CONTOH DALAM MODUL UNIT 10 (أمثلة من الكتاب):</h4>
+
+                    <div class="space-y-2">
+                        <div class="p-3 bg-slate-50 rounded-xl border-2 border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="font-bold text-slate-900">1. Saya masuk masjid <span class="bg-rose-300 px-1.5 py-0.5 rounded font-black">untuk</span> salat Asar.</span>
+                                <span class="font-arabic text-emerald-900 font-bold block text-sm">أنا أدخل المسجد لأصلي العصر.</span>
+                            </div>
+                            <button onclick="speakText('Saya masuk masjid untuk salat Asar.')" class="bipa-btn bg-emerald-300 px-3 py-1 rounded-lg text-xs font-black">🔊 Dengar</button>
+                        </div>
+
+                        <div class="p-3 bg-slate-50 rounded-xl border-2 border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="font-bold text-slate-900">2. Ibu pergi ke dapur <span class="bg-rose-300 px-1.5 py-0.5 rounded font-black">untuk</span> memasak nasi.</span>
+                                <span class="font-arabic text-emerald-900 font-bold block text-sm">تذهب الأم إلى المطبخ لتطبخ الأرز.</span>
+                            </div>
+                            <button onclick="speakText('Ibu pergi ke dapur untuk memasak nasi.')" class="bipa-btn bg-emerald-300 px-3 py-1 rounded-lg text-xs font-black">🔊 Dengar</button>
+                        </div>
+
+                        <div class="p-3 bg-slate-50 rounded-xl border-2 border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="font-bold text-slate-900">3. Khalid masuk mall <span class="bg-rose-300 px-1.5 py-0.5 rounded font-black">untuk</span> membeli hadiah.</span>
+                                <span class="font-arabic text-emerald-900 font-bold block text-sm">يدخل خالد المجمع التجاري ليشتري هدية.</span>
+                            </div>
+                            <button onclick="speakText('Khalid masuk mall untuk membeli hadiah.')" class="bipa-btn bg-emerald-300 px-3 py-1 rounded-lg text-xs font-black">🔊 Dengar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE SENTENCE BUILDER LAB -->
+            <div class="bg-white p-6 rounded-3xl bipa-card space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-black text-xl text-slate-900 uppercase">🧪 LAB INTERAKTIF: MERANGKAI KALIMAT "UNTUK"</h3>
+                    <span class="bg-emerald-200 text-emerald-900 text-xs font-black px-3 py-1 rounded-full border border-slate-900">COBA SENDIRI!</span>
+                </div>
+                <p class="text-sm text-slate-700 font-bold">Pilih komponen di bawah untuk merangkai kalimat Bahasa Indonesia yang logis:</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                    <!-- SUBJEK & KATA KERJA -->
+                    <div>
+                        <label class="block text-xs font-black uppercase text-slate-700 mb-1">1. Subjek & Aktivitas Pergi:</label>
+                        <select id="build-subject" onchange="generateSentence()" class="w-full p-2.5 border-2 border-slate-900 rounded-xl font-bold bg-emerald-50 text-slate-900">
+                            <option value="Lukman pergi ke Bali">Lukman pergi ke Bali</option>
+                            <option value="Ayah masuk ke kamar">Ayah masuk ke kamar</option>
+                            <option value="Siti pergi ke toko oleh-oleh">Siti pergi ke toko oleh-oleh</option>
+                            <option value="Kami pergi ke kebun binatang">Kami pergi ke kebun binatang</option>
+                        </select>
+                    </div>
+
+                    <!-- KATA SAMBUNG -->
+                    <div>
+                        <label class="block text-xs font-black uppercase text-slate-700 mb-1">2. Kata Sambung:</label>
+                        <div class="p-2.5 border-2 border-slate-900 rounded-xl font-black bg-rose-200 text-slate-900 text-center">
+                            UNTUK (لـ / لأجل)
+                        </div>
+                    </div>
+
+                    <!-- TUJUAN -->
+                    <div>
+                        <label class="block text-xs font-black uppercase text-slate-700 mb-1">3. Tujuan Aktivitas:</label>
+                        <select id="build-target" onchange="generateSentence()" class="w-full p-2.5 border-2 border-slate-900 rounded-xl font-bold bg-amber-50 text-slate-900">
+                            <option value="bermain ombak dan melihat sunset">bermain ombak dan melihat sunset</option>
+                            <option value="tidur setelah lelah bekerja">tidur setelah lelah bekerja</option>
+                            <option value="membeli hadiah untuk keluarga">membeli hadiah untuk keluarga</option>
+                            <option value="melihat dan berfoto dengan rusa">melihat dan berfoto dengan rusa</option>
+                        </select>
+                    </div>
+
+                    <!-- PLAY BUTTON -->
+                    <div class="flex items-end">
+                        <button onclick="speakBuiltSentence()" class="bipa-btn bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-black text-sm w-full py-3 rounded-xl uppercase flex items-center justify-center gap-2">
+                            <span>🔊 DENGARKAN KALIMAT</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GENERATED SENTENCE PREVIEW -->
+                <div class="p-4 bg-slate-900 text-white rounded-2xl border-3 border-slate-900 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-emerald-400 font-black uppercase block">HASIL KALIMAT YANG DIRANGKAI:</span>
+                        <p id="generated-sentence-text" class="text-lg md:text-xl font-black text-amber-300">
+                            Lukman pergi ke Bali UNTUK bermain ombak dan melihat sunset.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MODUL 4: BUDAYA & PERIBAHASA ================= -->
+        <section id="tab-culture" class="hidden space-y-6">
+            <div class="bg-purple-100 p-5 rounded-2xl bipa-card">
+                <div class="inline-block bg-purple-300 text-slate-900 font-black text-xs px-3 py-1 rounded-full border-2 border-slate-900 uppercase mb-1">
+                    MODUL 4 • WAWASAN INDONESIA & PERIBAHASA (الثقافة والأمثال)
+                </div>
+                <h2 class="font-black text-2xl md:text-3xl text-slate-900 uppercase">
+                    BUDAYA LIBURAN & PERIBAHASA INDONESIA
+                </h2>
+                <p class="text-sm md:text-base font-bold text-slate-700">
+                    Memahami tradisi keluarga Indonesia saat akhir pekan dan kearifan lokal melalui peribahasa populer.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- BUDAYA LIBURAN KELUARGA -->
+                <div class="bg-white p-6 rounded-3xl bipa-card space-y-4">
+                    <span class="text-4xl">🏡</span>
+                    <h3 class="font-black text-xl text-slate-900 uppercase">
+                        TRADISI AKHIR PEKAN KELUARGA INDONESIA
+                    </h3>
+                    <p class="font-arabic text-lg text-emerald-900 font-bold">عادات العائلات الإندونيسية في نهاية الأسبوع</p>
+                    
+                    <div class="space-y-3 text-sm text-slate-800 font-semibold leading-relaxed">
+                        <p class="p-3 bg-amber-50 rounded-xl border-2 border-amber-300">
+                            <strong>1. Gotong Royong di Rumah:</strong> Selain piknik ke tempat wisata, akhir pekan sering dimanfaatkan keluarga Indonesia untuk membersihkan rumah bersama-sama atau bercocok tanam.
+                        </p>
+                        <p class="p-3 bg-emerald-50 rounded-xl border-2 border-emerald-300">
+                            <strong>2. Musyawarah & Silaturahmi:</strong> Momen kumpul keluarga akhir pekan dipakai untuk berdiskusi, bermusyawarah menyelesaikan masalah keluarga, dan mempererat ikatan emosional.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PERIBAHASA POPULER -->
+                <div class="bg-white p-6 rounded-3xl bipa-card space-y-4">
+                    <span class="text-4xl">🚣</span>
+                    <h3 class="font-black text-xl text-slate-900 uppercase">
+                        PERIBAHASA (الأمثال الإندونيسية)
+                    </h3>
+                    <p class="font-arabic text-lg text-emerald-900 font-bold">مثل إندونيسي شهير عن العمل والاجتهاد</p>
+
+                    <div class="p-4 bg-rose-50 border-3 border-slate-900 rounded-2xl space-y-2">
+                        <p class="font-black text-lg text-rose-900 italic">
+                            "Berakit-rakit ke hulu, berenang-renang ke tepian.<br>Bersakit-sakit dahulu, bersenang-senang kemudian."
+                        </p>
+                        <div class="pt-2 border-t-2 border-rose-200">
+                            <span class="font-bold text-xs text-slate-600 block uppercase">MAKNA & PADANAN BAHASA ARAB (المعنى):</span>
+                            <p class="font-arabic text-emerald-950 font-bold text-base">
+                                ما اللذة إلا بعد التعب (لا يتحقق النجاح والراحة إلا بعد التعب والاجتهاد).
+                            </p>
+                            <p class="text-xs font-bold text-slate-700 mt-1">
+                                Meaning: Success, joy, and comfort come after hard work and struggle.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MODUL 5: LATIHAN INTERAKTIF ================= -->
+        <section id="tab-practice" class="hidden space-y-6">
+            <div class="bg-rose-100 p-5 rounded-2xl bipa-card">
+                <div class="inline-block bg-rose-300 text-slate-900 font-black text-xs px-3 py-1 rounded-full border-2 border-slate-900 uppercase mb-1">
+                    MODUL 5 • LATIHAN MANDIRI & PRODUKSI TEKS (التمارين والتطبيق)
+                </div>
+                <h2 class="font-black text-2xl md:text-3xl text-slate-900 uppercase">
+                    LATIHAN PEMAHAMAN & PENULISAN JURNAL LIBURAN
+                </h2>
+                <p class="text-sm md:text-base font-bold text-slate-700">
+                    Uji pemahamanmu secara mandiri melalui latihan melengkapi kalimat dan membuat jurnal liburan pribadi.
+                </p>
+            </div>
+
+            <!-- LATIHAN 1: MELENGKAPI KALIMAT "UNTUK" -->
+            <div class="bg-white p-6 rounded-3xl bipa-card space-y-4">
+                <h3 class="font-black text-xl text-slate-900 uppercase">
+                    ✏️ LATIHAN 1: LENGKAPI KALIMAT DENGAN KATA KUNCI BIPA
+                </h3>
+
+                <div id="exercise-list" class="space-y-4">
+                    <!-- Exercise Items populated dynamically -->
+                </div>
+            </div>
+
+            <!-- LATIHAN 2: JURNAL NULIS TERTULIS -->
+            <div class="bg-white p-6 rounded-3xl bipa-card space-y-4">
+                <h3 class="font-black text-xl text-slate-900 uppercase">
+                    📝 LATIHAN 2: TULIS JURNAL LIBURAN AKHIR PEKANMU!
+                </h3>
+                <p class="text-sm font-bold text-slate-700">
+                    Buat 3 kalimat sederhana Bahasa Indonesia menggunakan kata <span class="bg-rose-200 px-1.5 py-0.5 rounded font-black">UNTUK</span> tentang kegiatan liburanmu sendiri:
+                </p>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-black uppercase text-slate-700 mb-1">Kalimat 1 (Tujuan Tempat Wisata):</label>
+                        <input type="text" id="journal-1" placeholder="Contoh: Saya pergi ke pantai UNTUK melihat sunset..." class="w-full p-3 border-2 border-slate-900 rounded-xl font-bold bg-slate-50 text-slate-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase text-slate-700 mb-1">Kalimat 2 (Aktivitas Makan/Belanja):</label>
+                        <input type="text" id="journal-2" placeholder="Contoh: Kami datang ke restoran UNTUK makan siang..." class="w-full p-3 border-2 border-slate-900 rounded-xl font-bold bg-slate-50 text-slate-900">
+                    </div>
+                </div>
+
+                <button onclick="readJournalText()" class="bipa-btn bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-black text-sm px-6 py-3 rounded-xl uppercase">
+                    🔊 PUTAR BACAAN JURNAL SAYA
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-white border-t-4 border-slate-900 py-6 px-4 mt-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+            <div>
+                <p class="font-black text-sm uppercase text-emerald-400">MEDIA PEMBELAJARAN BIPA INTERAKTIF - UNIT 10</p>
+                <p class="font-arabic text-slate-300 text-xs">برنامج تعليم اللغة الإندونيسية للناطقين بالعربية - الوحدة العاشرة</p>
+            </div>
+            <p class="text-xs text-slate-400 font-bold">
+                © 2026 Modul Digital BIPA Sahabatku Indonesia • Libur Akhir Pekan
+            </p>
+        </div>
+    </footer>
+
+    <!-- GLOSSARY MODAL POPUP -->
+    <div id="gloss-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-slate-900 rounded-3xl p-6 max-w-sm w-full text-center bipa-card">
+            <span class="text-4xl mb-2 inline-block">💡</span>
+            <h4 id="gloss-term" class="font-black text-xl text-slate-900 uppercase">KATA</h4>
+            <div id="gloss-arabic" class="font-arabic font-bold text-2xl text-emerald-900 my-3 bg-emerald-50 p-3 rounded-2xl border-2 border-emerald-300">
+                المعنى
+            </div>
+            <div class="flex gap-2">
+                <button onclick="speakGloss()" class="bipa-btn bg-emerald-300 hover:bg-emerald-200 text-slate-900 font-black text-xs py-2 px-4 rounded-xl flex-1 uppercase">
+                    🔊 DENGAR
+                </button>
+                <button onclick="closeGloss()" class="bipa-btn bg-rose-400 hover:bg-rose-300 text-slate-900 font-black text-xs py-2 px-4 rounded-xl flex-1 uppercase">
+                    TUTUP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* VOCABULARY DATABASE (BIPA UNIT 10) */
+        const VOCAB_DATA = [
+            { id: 1, word: "Air Terjun", arabic: "شلال", emoji: "🌊", example: "Di Bogor ada air terjun yang indah." },
+            { id: 2, word: "Oleh-oleh", arabic: "هدايا السفر", emoji: "🎁", example: "Kami membeli oleh-oleh di Bali." },
+            { id: 3, word: "Piknik", arabic: "يتنزه / نزهة", emoji: "🧺", example: "Keluarga Rudi pergi piknik ke Bogor." },
+            { id: 4, word: "Matahari Terbenam", arabic: "غروب الشمس", emoji: "🌅", example: "Lukman melihat matahari terbenam di Pantai Kuta." },
+            { id: 5, word: "Kebun Binatang", arabic: "حديقة الحيوانات", emoji: "🦁", example: "Lukman berfoto dengan binatang di kebun binatang." },
+            { id: 6, word: "Pantai", arabic: "شاطئ البحر", emoji: "🏖️", example: "Pantai Kuta terletak di Denpasar, Bali." },
+            { id: 7, word: "Pesawat", arabic: "طائرة", emoji: "✈️", example: "Mereka naik pesawat dari Jakarta ke Bali." },
+            { id: 8, word: "Restoran", arabic: "مطعم", emoji: "🍽️", example: "Kami makan siang di restoran Bali." },
+            { id: 9, word: "Rusa & Burung", arabic: "غزال وطيور", emoji: "🦌", example: "Di Kebun Raya Bogor ada rusa dan burung." }
+        ];
+
+        /* EXERCISES DATA */
+        const PRACTICE_EXERCISES = [
+            { id: 1, sentence: "Lukman dan keluarganya pergi ke pantai ____ melihat sunset.", answer: "untuk", hints: ["untuk", "karena", "dan"] },
+            { id: 2, sentence: "Rudi pergi ke Kebun Raya Bogor ____ piknik bersama keluarga.", answer: "untuk", hints: ["untuk", "tetapi", "atau"] },
+            { id: 3, sentence: "Ibu pergi ke dapur ____ memasak makanan.", answer: "untuk", hints: ["untuk", "dari", "ke"] }
+        ];
+
+        let currentGlossTerm = "";
+
+        // INITIALIZATION ON LOAD
+        window.onload = function() {
+            renderVocabCards(VOCAB_DATA);
+            renderPracticeExercises();
+        };
+
+        // TAB SWITCHING LOGIC
+        function switchTab(tabId) {
+            const tabs = ['tab-vocab', 'tab-reading', 'tab-grammar', 'tab-culture', 'tab-practice'];
+            tabs.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+                document.getElementById(`btn-${id}`).classList.remove('active');
+                document.getElementById(`btn-${id}`).classList.add('bg-white', 'text-slate-900');
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.add('active');
+            activeBtn.classList.remove('bg-white', 'text-slate-900');
+        }
+
+        // TEXT-TO-SPEECH (TTS) SYNTHESIZER
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Stop active audio
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID'; // Indonesian voice
+                utterance.rate = 0.9; // Standard clear reading speed for learners
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Browser Anda tidak mendukung fitur audio sintetis.");
+            }
+        }
+
+        // RENDER FLASHCARDS
+        function renderVocabCards(items) {
+            const grid = document.getElementById('vocab-grid');
+            grid.innerHTML = '';
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "flip-card h-52 w-full cursor-pointer";
+                card.onclick = function() {
+                    this.classList.toggle('flipped');
+                };
+
+                card.innerHTML = `
+                    <div class="flip-card-inner relative w-full h-full duration-500">
+                        <!-- FRONT -->
+                        <div class="flip-card-front absolute inset-0 bg-white p-5 rounded-3xl bipa-card-sm flex flex-col items-center justify-between text-center">
+                            <span class="text-5xl">${item.emoji}</span>
+                            <div>
+                                <h3 class="font-black text-xl text-slate-900 uppercase">${item.word}</h3>
+                                <span class="text-[10px] font-black text-emerald-600 uppercase bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300">KLIK UNTUK TERJEMAHAN ARAB 🔄</span>
+                            </div>
+                            <button onclick="event.stopPropagation(); speakText('${item.word}')" class="bipa-btn bg-emerald-300 hover:bg-emerald-200 text-slate-900 font-black text-xs py-1.5 px-3 rounded-xl flex items-center gap-1">
+                                🔊 Pelafalan
+                            </button>
+                        </div>
+                        <!-- BACK (ARABIC) -->
+                        <div class="flip-card-back absolute inset-0 bg-emerald-900 text-white p-5 rounded-3xl bipa-card-sm flex flex-col items-center justify-between text-center border-slate-900">
+                            <span class="text-xs font-black text-emerald-300 uppercase">المعنى بالعربية</span>
+                            <h3 class="font-arabic font-bold text-3xl text-amber-300">${item.arabic}</h3>
+                            <p class="text-xs font-medium text-emerald-100 italic">"${item.example}"</p>
+                            <span class="text-[10px] font-bold text-emerald-300">Klik lagi untuk membalik 🔄</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterVocab() {
+            const query = document.getElementById('vocab-search').value.toLowerCase();
+            const filtered = VOCAB_DATA.filter(v => 
+                v.word.toLowerCase().includes(query) || v.arabic.includes(query)
+            );
+            renderVocabCards(filtered);
+        }
+
+        // SWITCH READING TEXTS
+        function switchReadingText(textId) {
+            document.getElementById('text-bali').classList.add('hidden');
+            document.getElementById('text-bogor').classList.add('hidden');
+
+            document.getElementById('btn-text-bali').classList.replace('bg-amber-300', 'bg-white');
+            document.getElementById('btn-text-bogor').classList.replace('bg-sky-300', 'bg-white');
+
+            document.getElementById(textId).classList.remove('hidden');
+
+            if (textId === 'text-bali') {
+                document.getElementById('btn-text-bali').classList.replace('bg-white', 'bg-amber-300');
+            } else {
+                document.getElementById('btn-text-bogor').classList.replace('bg-white', 'bg-sky-300');
+            }
+        }
+
+        function readFullText(containerId) {
+            const textContent = document.getElementById(containerId).innerText.replace(/🔊 P\d/g, '');
+            speakText(textContent);
+        }
+
+        // GLOSSARY POPUP
+        function showGloss(term, arabicMeaning) {
+            currentGlossTerm = term;
+            document.getElementById('gloss-term').innerText = term;
+            document.getElementById('gloss-arabic').innerText = arabicMeaning;
+            document.getElementById('gloss-modal').classList.remove('hidden');
+        }
+
+        function closeGloss() {
+            document.getElementById('gloss-modal').classList.add('hidden');
+        }
+
+        function speakGloss() {
+            speakText(currentGlossTerm);
+        }
+
+        // GENERATE GRAMMAR BUILDER
+        function generateSentence() {
+            const sub = document.getElementById('build-subject').value;
+            const target = document.getElementById('build-target').value;
+            const fullSentence = `${sub} UNTUK ${target}.`;
+            document.getElementById('generated-sentence-text').innerText = fullSentence;
+        }
+
+        function speakBuiltSentence() {
+            const text = document.getElementById('generated-sentence-text').innerText;
+            speakText(text);
+        }
+
+        // RENDER PRACTICE EXERCISES
+        function renderPracticeExercises() {
+            const container = document.getElementById('exercise-list');
+            container.innerHTML = '';
+
+            PRACTICE_EXERCISES.forEach(ex => {
+                const div = document.createElement('div');
+                div.className = "p-4 bg-slate-50 border-2 border-slate-900 rounded-2xl space-y-2";
+
+                div.innerHTML = `
+                    <p class="font-bold text-slate-900 text-base">
+                        ${ex.id}. ${ex.sentence.replace('____', '<span id="blank-'+ex.id+'" class="underline font-black text-emerald-600 px-2">_______</span>')}
+                    </p>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-black text-slate-500 uppercase">Pilih kata:</span>
+                        ${ex.hints.map(h => `
+                            <button onclick="checkBlank(${ex.id}, '${h}', '${ex.answer}')" class="bipa-btn bg-white hover:bg-emerald-200 text-slate-900 text-xs font-black px-3 py-1 rounded-lg">
+                                ${h}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-ex-${ex.id}" class="text-xs font-black hidden"></div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function checkBlank(id, selected, correct) {
+            const blank = document.getElementById(`blank-${id}`);
+            const feedback = document.getElementById(`feedback-ex-${id}`);
+
+            blank.innerText = selected;
+            feedback.classList.remove('hidden');
+
+            if (selected === correct) {
+                feedback.className = "text-xs font-black text-emerald-600";
+                feedback.innerText = "✅ BENAR! (صحيح) Kata 'UNTUK' menyatakan tujuan aktivitas.";
+            } else {
+                feedback.className = "text-xs font-black text-rose-500";
+                feedback.innerText = "❌ Coba lagi! Jawaban yang tepat adalah 'UNTUK'.";
+            }
+        }
+
+        function readJournalText() {
+            const j1 = document.getElementById('journal-1').value.trim();
+            const j2 = document.getElementById('journal-2').value.trim();
+
+            if (!j1 && !j2) {
+                speakText("Silakan tulis kalimat jurnal liburan Anda terlebih dahulu.");
+                return;
+            }
+
+            speakText(`${j1}. ${j2}`);
+        }
+    </script>
+</body>
+</html>
